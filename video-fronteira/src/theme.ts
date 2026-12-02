@@ -34,6 +34,7 @@ export const T = {
     colombia: {dir: 'h', cores: ['#FCD116', '#FCD116', '#003893', '#CE1126']},
     paraguai: {dir: 'h', cores: ['#D52B1E', '#FFFFFF', '#0038A8']},
     venezuela: {dir: 'h', cores: ['#FFCC00', '#00247D', '#CF142B']},
+    brasil: {dir: 'h', cores: ['#2FBF5B']},
   } as Record<string, {dir: 'h' | 'v'; cores: string[]}>,
   fonte: {
     titulo: 'Anton, Impact, sans-serif',

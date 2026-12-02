@@ -1,340 +1,342 @@
 {
- "duracao": 44.396,
+ "duracao": 44.2,
  "cenas": [
   {
    "id": "hook",
-   "ini": 0.4,
-   "fim": 2.687,
+   "ini": 0.0,
    "legenda": [
     {
      "texto": "QUAL *PAÍS*",
-     "ini": 0.4
+     "ini": 0.0
     },
     {
      "texto": "TEM A *MAIOR*",
-     "ini": 0.89
+     "ini": 0.68
     },
     {
      "texto": "*FRONTEIRA*",
-     "ini": 1.489
+     "ini": 1.36
     },
     {
      "texto": "COM O *BRASIL?*",
-     "ini": 1.979
+     "ini": 2.04
     }
-   ]
+   ],
+   "fim": 3.23
   },
   {
    "id": "argentina",
-   "ini": 2.867,
-   "fim": 4.156,
+   "ini": 3.23,
    "legenda": [
     {
      "texto": "NÃO É A",
-     "ini": 2.867
+     "ini": 3.28
     },
     {
      "texto": "*ARGENTINA.*",
-     "ini": 3.398
+     "ini": 3.74
     }
-   ]
+   ],
+   "fim": 5.03
   },
   {
    "id": "colombia",
-   "ini": 4.336,
-   "fim": 5.416,
+   "ini": 5.03,
    "legenda": [
     {
      "texto": "NEM A",
-     "ini": 4.336
+     "ini": 5.08
     },
     {
      "texto": "*COLÔMBIA.*",
-     "ini": 4.721
+     "ini": 5.44
     }
-   ]
+   ],
+   "fim": 6.29
   },
   {
    "id": "ninguem",
-   "ini": 5.596,
-   "fim": 8.707,
+   "ini": 6.29,
    "legenda": [
     {
      "texto": "É UM *VIZINHO*",
-     "ini": 5.596
+     "ini": 6.34
     },
     {
-     "texto": "QUE VOCÊ VÊ",
-     "ini": 6.3
+     "texto": "QUE QUASE",
+     "ini": 7.02
     },
     {
-     "texto": "NO *MAPA*",
-     "ini": 6.946
+     "texto": "*NINGUÉM*",
+     "ini": 7.62
     },
     {
-     "texto": "TODO DIA,",
-     "ini": 7.357
-    },
-    {
-     "texto": "E NEM *PERCEBE.*",
-     "ini": 7.885
+     "texto": "*CHUTA.*",
+     "ini": 8.08
     }
-   ]
+   ],
+   "fim": 9.03
   },
   {
    "id": "qual",
-   "ini": 8.887,
-   "fim": 10.396,
+   "ini": 9.03,
    "legenda": [
     {
      "texto": "E EU VOU",
-     "ini": 8.887
+     "ini": 9.08
     },
     {
      "texto": "TE MOSTRAR",
-     "ini": 9.412
+     "ini": 9.58
     },
     {
      "texto": "*QUAL.*",
-     "ini": 10.068
+     "ini": 10.06
     }
-   ]
+   ],
+   "fim": 11.05
   },
   {
    "id": "grita",
-   "ini": 10.576,
-   "fim": 12.771,
+   "ini": 11.05,
    "legenda": [
     {
      "texto": "A *ARGENTINA*",
-     "ini": 10.576
+     "ini": 11.1
     },
     {
-     "texto": "GRITA:",
-     "ini": 11.331
+     "texto": "JÁ *GRITA:*",
+     "ini": 11.66
     },
     {
-     "texto": "A MAIOR *SOU EU!*",
-     "ini": 11.742
+     "texto": "A MAIOR",
+     "ini": 12.58
+    },
+    {
+     "texto": "*SOU EU!*",
+     "ini": 13.04
     }
-   ]
+   ],
+   "fim": 13.97
   },
   {
    "id": "soque",
-   "ini": 12.951,
-   "fim": 16.515,
+   "ini": 13.97,
    "legenda": [
     {
      "texto": "SÓ QUE",
-     "ini": 12.951
+     "ini": 14.02
     },
     {
-     "texto": "A DELA TEM SÓ",
-     "ini": 13.545
+     "texto": "A DELA TEM",
+     "ini": 14.36
     },
     {
      "texto": "*1.261*",
-     "ini": 14.832
+     "ini": 14.94
     },
     {
      "texto": "*QUILÔMETROS.*",
-     "ini": 15.327
+     "ini": 16.64
     }
-   ]
+   ],
+   "fim": 17.85
   },
   {
    "id": "peru",
-   "ini": 16.695,
-   "fim": 20.213,
+   "ini": 17.85,
    "legenda": [
     {
      "texto": "O *PERU*",
-     "ini": 16.695
+     "ini": 17.9
     },
     {
      "texto": "CHEGA *PERTO:*",
-     "ini": 17.574
+     "ini": 18.22
     },
     {
      "texto": "*2.995.*",
-     "ini": 19.333
+     "ini": 19.34
     }
-   ]
+   ],
+   "fim": 21.73
   },
   {
    "id": "naoleva",
-   "ini": 20.393,
-   "fim": 21.403,
+   "ini": 21.73,
    "legenda": [
     {
      "texto": "MAS NÃO *LEVA.*",
-     "ini": 20.393
+     "ini": 21.78
     }
-   ]
+   ],
+   "fim": 22.83
   },
   {
    "id": "cta",
-   "ini": 21.583,
-   "fim": 25.333,
+   "ini": 22.83,
    "legenda": [
     {
      "texto": "CHUTA NOS",
-     "ini": 21.583
+     "ini": 22.88
     },
     {
      "texto": "*COMENTÁRIOS*",
-     "ini": 22.165
+     "ini": 23.34
     },
     {
-     "texto": "QUAL É.",
-     "ini": 22.876
+     "texto": "QUAL É",
+     "ini": 23.78
     },
     {
      "texto": "E SE *INSCREVE*",
-     "ini": 23.329
+     "ini": 24.34
     },
     {
      "texto": "PRA VER",
-     "ini": 24.169
+     "ini": 25.28
     },
     {
      "texto": "SE *ACERTOU.*",
-     "ini": 24.622
+     "ini": 25.64
     }
-   ]
+   ],
+   "fim": 26.09
   },
   {
    "id": "pista1",
-   "ini": 25.513,
-   "fim": 29.588,
+   "ini": 26.09,
    "legenda": [
     {
-     "texto": "PRIMEIRA *PISTA:*",
-     "ini": 25.513
-    },
-    {
-     "texto": "A FRONTEIRA",
-     "ini": 26.934
+     "texto": "ESSA *FRONTEIRA*",
+     "ini": 26.14
     },
     {
      "texto": "PASSA DE",
-     "ini": 27.977
+     "ini": 27.52
     },
     {
      "texto": "*3.400 KM.*",
-     "ini": 28.735
+     "ini": 27.98
     }
-   ]
+   ],
+   "fim": 30.79
   },
   {
    "id": "pista2",
-   "ini": 29.768,
-   "fim": 32.682,
+   "ini": 30.79,
    "legenda": [
     {
-     "texto": "SEGUNDA *PISTA:*",
-     "ini": 29.768
+     "texto": "O *ACRE*",
+     "ini": 30.84
     },
     {
-     "texto": "ESSE PAÍS",
-     "ini": 30.739
-    },
-    {
-     "texto": "JÁ FOI DONO",
-     "ini": 31.364
-    },
-    {
-     "texto": "DO *ACRE.*",
-     "ini": 32.127
+     "texto": "JÁ FOI *DELE.*",
+     "ini": 31.34
     }
-   ]
+   ],
+   "fim": 32.51
   },
   {
-   "id": "acordo",
-   "ini": 32.862,
-   "fim": 37.471,
+   "id": "ano",
+   "ini": 32.51,
    "legenda": [
     {
      "texto": "EM *1903,*",
-     "ini": 32.862
+     "ini": 32.56
+    }
+   ],
+   "fim": 34.11
+  },
+  {
+   "id": "troca",
+   "ini": 34.11,
+   "legenda": [
+    {
+     "texto": "ELE *TROCOU*",
+     "ini": 34.16
     },
     {
-     "texto": "TROCOU COM",
-     "ini": 33.438
+     "texto": "O ACRE",
+     "ini": 34.68
     },
     {
-     "texto": "O BRASIL",
-     "ini": 34.158
+     "texto": "COM O *BRASIL*",
+     "ini": 35.16
     },
     {
      "texto": "POR *2 MILHÕES*",
-     "ini": 34.735
+     "ini": 35.82
     },
     {
-     "texto": "DE LIBRAS,",
-     "ini": 35.671
-    },
+     "texto": "DE *LIBRAS*",
+     "ini": 36.96
+    }
+   ],
+   "fim": 37.69
+  },
+  {
+   "id": "ferrovia",
+   "ini": 37.69,
+   "legenda": [
     {
      "texto": "E UMA *FERROVIA.*",
-     "ini": 36.391
+     "ini": 37.74
     }
-   ]
+   ],
+   "fim": 39.75
   },
   {
    "id": "pista3",
-   "ini": 37.651,
-   "fim": 39.834,
+   "ini": 39.75,
    "legenda": [
     {
-     "texto": "TERCEIRA *PISTA:*",
-     "ini": 37.651
+     "texto": "ELE NÃO TEM",
+     "ini": 39.8
     },
     {
-     "texto": "ELE NÃO",
-     "ini": 38.674
-    },
-    {
-     "texto": "TEM *PRAIA.*",
-     "ini": 39.152
+     "texto": "*PRAIA,*",
+     "ini": 40.28
     }
-   ]
+   ],
+   "fim": 40.95
   },
   {
    "id": "marinha",
-   "ini": 40.014,
-   "fim": 41.117,
+   "ini": 40.95,
    "legenda": [
     {
      "texto": "MAS TEM",
-     "ini": 40.014
+     "ini": 41.0
     },
     {
      "texto": "*MARINHA.*",
-     "ini": 40.529
+     "ini": 41.44
     }
-   ]
+   ],
+   "fim": 42.27
   },
   {
    "id": "denovo",
-   "ini": 41.297,
-   "fim": 42.342,
+   "ini": 42.27,
    "legenda": [
     {
      "texto": "ELA *DE NOVO…*",
-     "ini": 41.297
+     "ini": 42.32
     }
-   ]
+   ],
+   "fim": 43.31
   },
   {
    "id": "bolivia",
-   "ini": 42.522,
-   "fim": 43.416,
+   "ini": 43.31,
    "legenda": [
     {
      "texto": "*BOLÍVIA.*",
-     "ini": 42.522
+     "ini": 43.36
     }
-   ]
+   ],
+   "fim": 44.2
   }
  ]
 }
