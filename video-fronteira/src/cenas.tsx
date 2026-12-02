@@ -36,11 +36,12 @@ const PaisGrande: React.FC<{
   const [[x0, y0], [x1, y1]] = p.bounds;
   const bx = (x0 + x1) / 2, by = (y0 + y1) / 2;
   const s = escala * interpolate(m, [0, 1], [0.3, 1]);
-  const pulo = Math.abs(respira(f, 14, 0.22));
+  const pulo = Math.abs(respira(f, 22, 0.3));
+  const estica = 1 + respira(f, 0.045, 0.6);
   return (
     <svg width={T.w} height={T.h} style={{position: 'absolute'}}>
       <ellipse cx={540} cy={cy + (y1 - by) * escala + 30} rx={(x1 - x0) * escala * 0.45} ry={28} fill="rgba(0,0,0,0.35)" />
-      <g transform={`translate(540 ${cy - pulo}) rotate(${respira(f, 3, 0.11)}) scale(${s}) translate(${-bx} ${-by})`} opacity={interpolate(m, [0, 0.25], [0, 1], cl)}>
+      <g transform={`translate(540 ${cy - pulo}) rotate(${respira(f, 6, 0.3)}) scale(${s * (2 - estica)} ${s * estica}) translate(${-bx} ${-by})`} opacity={interpolate(m, [0, 0.25], [0, 1], cl)}>
         {bracos && <Bracos x={p.cx} y={p.cy + bracoY / escala} abertura={abertura / escala} s={1.25 / escala} pose={bracos} />}
         <Pais id={id} estilo={estilo} espessura={8 / escala} />
         {expr && <Rosto x={p.cx} y={p.cy - 8 / escala} s={rostoS / escala} expr={expr} />}
@@ -134,7 +135,7 @@ export const Hook: React.FC<P> = ({dur}) => {
       <FundoMar />
       <Mapa zoom={z} brilho={['brasil']}>
         <circle cx={b.cx} cy={b.cy} r={200 + anel * 320} fill="none" stroke="#BFF0FF" strokeWidth={6} opacity={(1 - anel) * 0.6} />
-        <Rosto x={b.cx} y={b.cy} s={0.95} expr="susto" olhar={-1} />
+        <Rosto x={b.cx} y={b.cy} s={1.3} expr="susto" olhar={-1} />
         {vizinhos.map((id, i) => (
           <Interrogacao key={id} x={M.paises[id].cx} y={M.paises[id].cy} tam={78} delay={10 + i * 2} />
         ))}
@@ -159,10 +160,10 @@ export const Nega: React.FC<P & {id: 'argentina' | 'colombia'; nome: string}> = 
       <FundoMar />
       <AbsoluteFill style={{filter: `grayscale(${cinza})`}}>
         <Mapa zoom={z} estilos={{...apagaTodos([id, 'brasil']), [id]: {tipo: 'bandeira', id}}}>
-          <Rosto x={p.cx} y={p.cy - (arg ? 0 : 6)} s={arg ? 0.62 : 0.34} expr={depois ? 'susto' : 'riso'} />
+          <Rosto x={p.cx} y={p.cy - (arg ? 0 : 6)} s={arg ? 0.85 : 0.42} expr={depois ? 'susto' : 'riso'} />
         </Mapa>
       </AbsoluteFill>
-      <Mapa zoom={z}>
+      <Mapa zoom={z} soFilhos>
         <XVermelho x={p.cx} y={p.cy + 10} tam={arg ? 240 : 95} delay={xEm} />
       </Mapa>
       <Estouro x={540} y={1000} delay={xEm} cor={T.cor.vermelho} />
@@ -180,7 +181,7 @@ export const Ninguem: React.FC<P> = ({dur}) => {
     <AbsoluteFill>
       <FundoMar />
       <Mapa zoom={z} estilos={est}>
-        <Rosto x={M.paises.brasil.cx} y={M.paises.brasil.cy} s={0.9} expr="serio" olhar={-1} />
+        <Rosto x={M.paises.brasil.cx} y={M.paises.brasil.cy} s={1.3} expr="serio" olhar={-1} />
         {viz.map((id, i) => (
           <Interrogacao key={id} x={M.paises[id].cx} y={M.paises[id].cy} tam={88} delay={i * 3} />
         ))}
@@ -224,7 +225,7 @@ export const SoQue: React.FC<P> = ({dur}) => {
       <FundoMar />
       <Mapa zoom={z} estilos={{...apagaTodos(['brasil', 'argentina', 'uruguai', 'paraguai']), argentina: {tipo: 'bandeira', id: 'argentina'}}}>
         <LinhaFronteira d={M.fronteiraArgentina} delay={6} dur={Math.round(dur * 0.55)} esp={6} />
-        <Rosto x={a.cx + 50} y={a.cy - 60} s={0.5} expr="triste" />
+        <Rosto x={a.cx + 40} y={a.cy - 60} s={0.7} expr="triste" />
       </Mapa>
       <Contador ate={1261} sufixo=" KM" delay={Math.round(dur * 0.22)} dur={Math.round(dur * 0.45)} tam={200} y={150} />
     </AbsoluteFill>
@@ -306,7 +307,7 @@ export const Cta: React.FC<P> = ({dur}) => {
           );
         })}
       </div>
-      {f >= botaoEm && <BotaoInscrito delay={botaoEm} y={900} clique={16} />}
+      {f >= botaoEm && <BotaoInscrito delay={botaoEm} y={810} clique={16} />}
       <Titulo texto="QUAL PAÍS?" cor="ouro" tam={170} y={150} />
     </AbsoluteFill>
   );
@@ -322,7 +323,7 @@ export const Pista1: React.FC<P> = ({dur}) => {
       <Mapa zoom={z} estilos={{...apagaTodos(['brasil', 'bolivia']), bolivia: {tipo: 'misterio'}}}>
         <LinhaFronteira d={M.fronteiraBolivia} delay={8} dur={Math.round(dur * 0.55)} esp={6} />
         <Interrogacao x={b.cx - 10} y={b.cy} tam={120} />
-        <Rosto x={M.paises.brasil.cx - 40} y={M.paises.brasil.cy - 60} s={0.55} expr="susto" olhar={-1} />
+        <Rosto x={M.paises.brasil.cx - 20} y={M.paises.brasil.cy - 50} s={0.8} expr="susto" olhar={-1} />
       </Mapa>
       <Etiqueta texto="PISTA" />
       <Contador ate={3423} sufixo=" KM" delay={10} dur={Math.round(dur * 0.55)} tam={200} y={160} />

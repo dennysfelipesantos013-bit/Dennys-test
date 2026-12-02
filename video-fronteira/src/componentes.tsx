@@ -2,6 +2,10 @@ import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig, random} from 'remotion';
 import {T} from './theme';
 import mapa from './mapa.json';
+import estados from './estados.json';
+import mundo from './mundo.json';
+export const ESTADOS = estados as {transform: string; estados: {id: string; d: string}[]};
+const MUNDO = mundo as string[];
 
 type Mapa = {
   paises: Record<string, {d: string; cx: number; cy: number; bounds: number[][]}>;
@@ -71,40 +75,11 @@ export const Poeira: React.FC<{n?: number; cor?: string}> = ({n = 34, cor = '#ff
 };
 
 /** oceano com globo 3D gigante, grade de meridianos e brilho de borda */
-export const FundoMar: React.FC = () => {
-  const f = useCurrentFrame();
-  return (
-    <AbsoluteFill style={{background: `radial-gradient(ellipse at 50% 40%, #1B3170 0%, #0B1532 55%, #050A1C 100%)`}}>
-      <svg width={T.w} height={T.h} style={{position: 'absolute'}}>
-        <defs>
-          <radialGradient id="globo" cx="40%" cy="35%" r="70%">
-            <stop offset="0%" stopColor="#24427F" />
-            <stop offset="70%" stopColor="#0F2152" />
-            <stop offset="100%" stopColor="#081436" />
-          </radialGradient>
-          <clipPath id="clipGlobo">
-            <circle cx={540} cy={1000} r={900} />
-          </clipPath>
-        </defs>
-        <circle cx={540} cy={1000} r={930} fill="#5BA8FF" opacity={0.12} style={{filter: 'blur(30px)'}} />
-        <circle cx={540} cy={1000} r={900} fill="url(#globo)" />
-        <g clipPath="url(#clipGlobo)" stroke="rgba(140,190,255,0.10)" strokeWidth={2} fill="none">
-          {Array.from({length: 9}).map((_, i) => {
-            const rx = 900 * Math.abs(Math.cos(((i + f * 0.004) / 9) * Math.PI));
-            return <ellipse key={'m' + i} cx={540} cy={1000} rx={rx} ry={900} />;
-          })}
-          {Array.from({length: 9}).map((_, i) => {
-            const yy = 1000 + (i - 4) * 200;
-            const rr = Math.sqrt(Math.max(0, 900 ** 2 - (yy - 1000) ** 2));
-            return <line key={'p' + i} x1={540 - rr} y1={yy} x2={540 + rr} y2={yy} />;
-          })}
-        </g>
-        <circle cx={540} cy={1000} r={900} fill="none" stroke="rgba(140,200,255,0.35)" strokeWidth={6} />
-      </svg>
-      <Poeira n={26} cor="#9CC8FF" />
-    </AbsoluteFill>
-  );
-};
+export const FundoMar: React.FC = () => (
+  <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, #183166 0%, #0E2050 50%, #071331 100%)'}}>
+    <Poeira n={18} cor="#9CC8FF" />
+  </AbsoluteFill>
+);
 
 export const FundoPreto: React.FC = () => (
   <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 42%, #2A2D3A 0%, #08090D 62%)'}}>
@@ -271,7 +246,13 @@ export const Bracos: React.FC<{x: number; y: number; abertura: number; s?: numbe
 // ───────────────────────── país ─────────────────────────
 export type Estilo = {tipo: 'solido'; cor: string} | {tipo: 'bandeira'; id: string} | {tipo: 'misterio'} | {tipo: 'apagado'};
 let uid = 0;
-export const Pais: React.FC<{id: string; estilo: Estilo; brilho?: boolean; espessura?: number; sombra?: boolean}> = ({id, estilo, brilho, espessura = 6, sombra = true}) => {
+/**
+ * modo 'mapa'  → estilo dos originais: cor fosca, borda fina clara, textura de linhas, brilho branco no foco
+ * modo 'personagem' → país grande com contorno preto grosso, luz e sombra
+ */
+export const Pais: React.FC<{id: string; estilo: Estilo; brilho?: boolean; espessura?: number; modo?: 'mapa' | 'personagem'; escala?: number}> = ({
+  id, estilo, brilho, espessura = 6, modo = 'personagem', escala = 1,
+}) => {
   const p = M.paises[id];
   const [ref] = React.useState(() => `${id}-${uid++}`);
   const clip = `clip-${ref}`;
@@ -289,39 +270,64 @@ export const Pais: React.FC<{id: string; estilo: Estilo; brilho?: boolean; espes
       ),
     );
   }
-  const cor = estilo.tipo === 'solido' ? estilo.cor : estilo.tipo === 'misterio' ? T.cor.misterio : estilo.tipo === 'apagado' ? '#25304F' : 'none';
-  const traco = estilo.tipo === 'misterio' ? T.cor.ouro2 : estilo.tipo === 'apagado' ? '#3A4672' : T.cor.contorno;
-  const volume = estilo.tipo !== 'apagado';
+  const mapa = modo === 'mapa';
+  const cor =
+    estilo.tipo === 'solido' ? estilo.cor : estilo.tipo === 'misterio' ? '#0E111C' : estilo.tipo === 'apagado' ? '#22366A' : 'none';
+  const k = 1 / escala; // compensa o zoom para linhas manterem a espessura na tela
+  const passo = 5 * k;
+  const estados = id === 'brasil' && estilo.tipo !== 'apagado';
+  const brasilEscuro = id === 'brasil' && estilo.tipo === 'misterio';
   return (
     <g>
       <defs>
         <clipPath id={clip}>
           <path d={p.d} />
         </clipPath>
-        <linearGradient id={`luz-${ref}`} x1="0" y1="0" x2="0.35" y2="1">
-          <stop offset="0%" stopColor="#fff" stopOpacity={0.32} />
-          <stop offset="45%" stopColor="#fff" stopOpacity={0} />
-          <stop offset="75%" stopColor="#000" stopOpacity={0} />
-          <stop offset="100%" stopColor="#000" stopOpacity={0.3} />
+        <linearGradient id={`luz-${ref}`} x1="0" y1="0" x2="0.25" y2="1">
+          <stop offset="0%" stopColor="#fff" stopOpacity={mapa ? 0.14 : 0.3} />
+          <stop offset="50%" stopColor="#fff" stopOpacity={0} />
+          <stop offset="100%" stopColor="#000" stopOpacity={mapa ? 0.18 : 0.3} />
         </linearGradient>
+        <pattern id={`lin-${ref}`} width={passo * 4} height={passo} patternUnits="userSpaceOnUse">
+          <rect width={passo * 4} height={passo * 0.45} fill="#000" opacity={0.1} />
+        </pattern>
+        <filter id={`glow-${ref}`} x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation={6 * k} />
+        </filter>
       </defs>
-      {sombra && volume && <path d={p.d} fill="rgba(0,0,0,0.45)" transform={`translate(${espessura * 1.2} ${espessura * 1.6})`} />}
-      {brilho && <path d={p.d} fill="none" stroke="#BFF0FF" strokeWidth={espessura * 5} opacity={0.3} strokeLinejoin="round" />}
+      {!mapa && <path d={p.d} fill="rgba(0,0,0,0.45)" transform={`translate(${espessura * 1.2} ${espessura * 1.6})`} />}
+      {brilho && <path d={p.d} fill="none" stroke="#fff" strokeWidth={14 * k} opacity={0.75} filter={`url(#glow-${ref})`} strokeLinejoin="round" />}
+      {estilo.tipo === 'misterio' && <path d={p.d} fill="none" stroke={T.cor.ouro2} strokeWidth={16 * k} opacity={0.55} filter={`url(#glow-${ref})`} />}
       <path d={p.d} fill={cor} />
       <g clipPath={`url(#${clip})`}>
         {fill}
-        {volume && <rect x={x0 - 10} y={y0 - 10} width={bw + 20} height={bh + 20} fill={`url(#luz-${ref})`} />}
-        {volume && <path d={p.d} fill="none" stroke="#fff" strokeOpacity={0.35} strokeWidth={espessura * 1.6} transform={`translate(${espessura * 0.6} ${espessura * 0.8})`} />}
+        {estilo.tipo !== 'apagado' && <rect x={x0 - 10} y={y0 - 10} width={bw + 20} height={bh + 20} fill={`url(#luz-${ref})`} />}
+        {mapa && estilo.tipo !== 'apagado' && <rect x={x0 - 10} y={y0 - 10} width={bw + 20} height={bh + 20} fill={`url(#lin-${ref})`} />}
+        {estados && (
+          <g transform={ESTADOS.transform}>
+            {ESTADOS.estados.map((e) => (
+              <path key={e.id} d={e.d} fill="none" stroke={brasilEscuro ? '#C9A45A' : '#fff'} strokeOpacity={brasilEscuro ? 0.45 : 0.28}
+                strokeWidth={(1.6 * k) / 0.826} strokeDasharray={brasilEscuro ? `${4 * k} ${4 * k}` : undefined} />
+            ))}
+          </g>
+        )}
+        {!mapa && <path d={p.d} fill="none" stroke="#fff" strokeOpacity={0.35} strokeWidth={espessura * 1.6} transform={`translate(${espessura * 0.6} ${espessura * 0.8})`} />}
       </g>
-      <path d={p.d} fill="none" stroke={brilho ? '#F2FCFF' : traco} strokeWidth={espessura} strokeLinejoin="round" />
+      {mapa ? (
+        <path d={p.d} fill="none" stroke={brilho ? '#FFFFFF' : estilo.tipo === 'misterio' ? T.cor.ouro2 : estilo.tipo === 'apagado' ? '#33508C' : 'rgba(235,245,255,0.6)'}
+          strokeWidth={(brilho ? 4 : estilo.tipo === 'misterio' ? 3.5 : 1.8) * k} strokeLinejoin="round"
+          strokeDasharray={brasilEscuro ? `${7 * k} ${5 * k}` : undefined} />
+      ) : (
+        <path d={p.d} fill="none" stroke={estilo.tipo === 'misterio' ? T.cor.ouro2 : T.cor.contorno} strokeWidth={espessura} strokeLinejoin="round" />
+      )}
     </g>
   );
 };
 
 export const TODOS = ['brasil', 'bolivia', 'argentina', 'colombia', 'peru', 'venezuela', 'chile', 'paraguai', 'uruguai', 'equador', 'guiana', 'suriname'];
 export const COR_PADRAO: Record<string, string> = {
-  bolivia: '#3FA38E', argentina: '#79B4E6', colombia: '#E2B53A', peru: '#D9534F', venezuela: '#E07B39', chile: '#C2557F',
-  paraguai: '#8E63CF', uruguai: '#5C8FE0', equador: '#F0A33C', guiana: '#6DBF5A', suriname: '#B07ACC', brasil: T.cor.brasil,
+  bolivia: '#C98A2E', argentina: '#7FA8D8', colombia: '#C9A43A', peru: '#B5474B', venezuela: '#9C5B36', chile: '#B8566E',
+  paraguai: '#8E6CC4', uruguai: '#5C82C9', equador: '#D4A23A', guiana: '#6E9E6A', suriname: '#4D8F86', brasil: '#3E9B57',
 };
 
 export const Mapa: React.FC<{
@@ -330,14 +336,20 @@ export const Mapa: React.FC<{
   zoom?: [number, number, number];
   children?: React.ReactNode;
   ocultar?: string[];
-}> = ({estilos = {}, brilho = [], zoom = [540, 960, 1], children, ocultar = []}) => {
+  soFilhos?: boolean;
+}> = ({estilos = {}, brilho = [], zoom = [540, 960, 1], children, ocultar = [], soFilhos = false}) => {
   const [zx, zy, s] = zoom;
   const ordem = [...TODOS.filter((t) => !brilho.includes(t)), ...brilho];
   return (
     <svg width={T.w} height={T.h} viewBox={`0 0 ${T.w} ${T.h}`} style={{position: 'absolute'}}>
       <g transform={`translate(${T.w / 2} ${T.h / 2 + 40}) scale(${s}) translate(${-zx} ${-zy})`}>
-        {ordem.filter((id) => !ocultar.includes(id)).map((id) => (
-          <Pais key={id} id={id} estilo={estilos[id] ?? {tipo: 'solido', cor: COR_PADRAO[id]}} brilho={brilho.includes(id)} espessura={7 / Math.sqrt(s)} />
+        {!soFilhos && <g fill="#1F3366" stroke="#2F4A85" strokeWidth={1.4 / s}>
+          {MUNDO.map((d, i) => (
+            <path key={i} d={d} />
+          ))}
+        </g>}
+        {!soFilhos && ordem.filter((id) => !ocultar.includes(id)).map((id) => (
+          <Pais key={id} id={id} modo="mapa" escala={s} estilo={estilos[id] ?? {tipo: 'solido', cor: COR_PADRAO[id]}} brilho={brilho.includes(id)} />
         ))}
         {children}
       </g>
@@ -398,8 +410,7 @@ export const Etiqueta: React.FC<{texto: string; y?: number; delay?: number}> = (
 
 export const LegendaChunk: React.FC<{texto: string}> = ({texto}) => {
   const f = useCurrentFrame();
-  const {fps} = useVideoConfig();
-  const m = spring({frame: f, fps, config: {damping: 11, stiffness: 300, mass: 0.55}});
+  const esc = interpolate(f, [0, 3, 7], [0.45, 1.14, 1], {...cl, easing: T.ease.out});
   const partes = texto.split(/(\*[^*]+\*)/).filter(Boolean);
   const n = texto.replace(/\*/g, '').length;
   const tam = n > 14 ? 84 : n > 10 ? 96 : 112;
@@ -408,14 +419,14 @@ export const LegendaChunk: React.FC<{texto: string}> = ({texto}) => {
       style={{
         position: 'absolute', top: 1190, left: 30, right: 30, textAlign: 'center',
         fontFamily: T.fonte.legenda, fontWeight: 900, fontSize: tam, lineHeight: 1.05, letterSpacing: -1,
-        transform: `scale(${interpolate(m, [0, 1], [0.5, 1])}) translateY(${interpolate(m, [0, 1], [24, 0])}px)`,
-        opacity: interpolate(m, [0, 0.25], [0, 1], cl),
+        transform: `scale(${esc})`,
+        opacity: interpolate(f, [0, 2], [0, 1], cl),
       }}
     >
       {partes.map((p, i) => {
         const dest = p.startsWith('*');
         return (
-          <span key={i} style={{color: dest ? T.cor.amarelo : '#fff', WebkitTextStroke: `18px ${T.cor.contorno}`, paintOrder: 'stroke fill', textShadow: '0 9px 0 rgba(0,0,0,0.95)'}}>
+          <span key={i} style={{color: dest ? T.cor.amarelo : '#fff', WebkitTextStroke: `11px ${T.cor.contorno}`, paintOrder: 'stroke fill', textShadow: '0 8px 0 #000, 0 0 18px rgba(0,0,0,0.45)'}}>
             {p.replace(/\*/g, '')}
           </span>
         );

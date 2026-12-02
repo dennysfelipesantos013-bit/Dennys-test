@@ -1,5 +1,5 @@
 import numpy as np, wave
-SR = 44100; BPM = 104; beat = 60 / BPM; DUR = 50.0
+SR = 44100; BPM = 112; beat = 60 / BPM; DUR = 50.0
 N = int(SR * DUR); mix = np.zeros(N); rng = np.random.default_rng(7)
 def nota(m): return 440 * 2 ** ((m - 69) / 12)
 def pluck(freq, dur, amp):  # Karplus-Strong
@@ -24,12 +24,15 @@ acordes = [(57, [69, 72, 76, 72]), (53, [65, 69, 72, 69]), (50, [62, 65, 69, 65]
 compasso = 4 * beat; t = 0.0; k = 0
 while t < DUR:
     raiz, arp = acordes[k % 4]
-    add(baixo(nota(raiz - 12), compasso) * 0.5, t)
+    for e in range(8):  # baixo pulsando em colcheias
+        add(baixo(nota(raiz - 12), beat / 2) * (0.55 if e % 2 == 0 else 0.35), t + e * beat / 2)
     for s in range(8):  # colcheias
         add(pluck(nota(arp[s % 4] + (12 if s in (3, 7) else 0)), 0.6, 0.28), t + s * beat / 2)
         add(hat() * (0.10 if s % 2 else 0.05), t + s * beat / 2)
-    for b in (0, 2):
-        add(kick() * 0.55, t + b * beat)
+    for b in (0, 1, 2, 3):
+        add(kick() * 0.75, t + b * beat)
+    for b in (1, 3):
+        add(hat() * 0.35, t + b * beat)
     t += compasso; k += 1
 # eco simples
 d = int(SR * beat * 0.75); eco = np.zeros(N); eco[d:] = mix[:-d] * 0.25; mix += eco

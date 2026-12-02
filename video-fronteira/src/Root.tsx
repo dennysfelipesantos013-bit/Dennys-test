@@ -48,44 +48,59 @@ const MAPA_CENAS: Record<string, React.FC<{dur: number}>> = {
 
 // efeitos sonoros por cena: [arquivo, segundos após o início da cena, volume]
 const SFX: Record<string, [string, number, number][]> = {
-  hook: [['pop', 0.35, 0.35], ['pop', 0.45, 0.3], ['pop', 0.55, 0.3]],
-  argentina: [['impacto', 0.55, 0.8]],
+  hook: [['apito_sobe', 0.0, 0.35], ['pop', 0.45, 0.35], ['pop', 0.55, 0.3], ['pop', 0.65, 0.3]],
+  argentina: [['impacto', 0.55, 0.8], ['boom', 0.55, 0.5]],
   colombia: [['impacto', 0.4, 0.8]],
   ninguem: [['pop', 0.0, 0.35], ['pop', 0.1, 0.3], ['pop', 0.2, 0.3], ['pop', 0.3, 0.3]],
-  qual: [['impacto', 0.0, 0.45]],
-  grita: [['pop', 1.0, 0.6]],
-  soque: [['moeda', 2.6, 0.3]],
-  naoleva: [['impacto', 0.05, 0.7]],
-  cta: [['clique', 2.15, 0.9], ['ding', 2.2, 0.35]],
-  pista2: [['pop', 0.1, 0.5]],
-  ano: [['impacto', 0.1, 0.9]],
-  troca: [['moeda', 2.0, 0.4], ['moeda', 2.15, 0.35], ['moeda', 2.3, 0.35], ['moeda', 2.45, 0.3], ['moeda', 2.6, 0.3]],
-  ferrovia: [['whoosh', 0.0, 0.6]],
-  marinha: [['pop', 0.3, 0.7]],
-  denovo: [['whoosh', 0.0, 0.4]],
-  bolivia: [['impacto', 0.0, 0.8], ['ding', 0.05, 0.8]],
+  qual: [['brilho', 0.05, 0.5]],
+  grita: [['apito_sobe', 0.0, 0.45], ['pop', 0.6, 0.6]],
+  soque: [['apito_desce', 0.0, 0.45], ['moeda', 2.4, 0.3]],
+  peru: [['pop', 0.1, 0.5], ['tique', 1.6, 0.6]],
+  naoleva: [['boom', 0.0, 0.9], ['impacto', 0.05, 0.6]],
+  cta: [['pop', 0.0, 0.4], ['clique', 2.0, 0.9], ['ding', 2.05, 0.35]],
+  pista1: [['boom', 0.0, 0.6], ['brilho', 2.6, 0.45]],
+  pista2: [['pop', 0.1, 0.5], ['brilho', 0.15, 0.3]],
+  ano: [['boom', 0.0, 0.8], ['impacto', 0.1, 0.8]],
+  troca: [['apito_sobe', 0.15, 0.35], ['moeda', 2.0, 0.4], ['moeda', 2.15, 0.35], ['moeda', 2.3, 0.35], ['moeda', 2.45, 0.3], ['moeda', 2.6, 0.3]],
+  ferrovia: [['whoosh', 0.0, 0.7]],
+  pista3: [['apito_desce', 0.0, 0.5]],
+  marinha: [['apito_sobe', 0.0, 0.35], ['pop', 0.4, 0.7], ['brilho', 0.45, 0.4]],
+  bolivia: [['boom', 0.0, 1.0], ['ding', 0.05, 0.8], ['brilho', 0.1, 0.6]],
 };
 
-/** início de cada legenda (em frames) → "soco" de câmera */
-const BATIDAS = CENAS.flatMap((c) => c.legenda.map((l) => sec(l.ini)));
+/** legendas que não abrem cena → "corte" de enquadramento (jump zoom), como nos originais */
+const SAIDAS = CENAS.map((c, i) => (i === 0 ? 0 : sec(c.ini) - ANTECIPA));
+const JUMPS = CENAS.map((c) => c.legenda.slice(1).map((l) => sec(l.ini)));
+const NIVEIS: [number, number][] = [[1, 0], [1.09, -14], [1.03, 12], [1.13, 0]];
 
 const Camera: React.FC<{children: React.ReactNode}> = ({children}) => {
   const f = useCurrentFrame();
-  let soco = 0;
-  for (const b of BATIDAS) {
-    const d = f - b;
-    if (d >= 0 && d < 12) soco = Math.max(soco, 0.03 * Math.exp(-d / 3.5));
-  }
-  const deriva = 1 + 0.015 * Math.sin(f * 0.02);
-  return <AbsoluteFill style={{transform: `scale(${(1 + soco) * deriva})`}}>{children}</AbsoluteFill>;
+  let ci = 0;
+  for (let i = 0; i < SAIDAS.length; i++) if (f >= SAIDAS[i]) ci = i;
+  const js = JUMPS[ci];
+  let n = 0, ultimo = SAIDAS[ci];
+  for (const j of js) if (f >= j) { n++; ultimo = j; }
+  const [sA, xA] = NIVEIS[Math.max(0, n - 1) % 4];
+  const [sB, xB] = NIVEIS[n % 4];
+  const t = n === 0 ? 1 : interpolate(f - ultimo, [0, 3], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: T.ease.out});
+  const sc = sA + (sB - sA) * t;
+  const x = xA + (xB - xA) * t;
+  return <AbsoluteFill style={{transform: `translateX(${x}px) scale(${sc})`, transformOrigin: '50% 9%'}}>{children}</AbsoluteFill>;
 };
 
-/** volume da música: abaixa quando tem voz */
+/** trilha como nos originais: alta, com cortes para silêncio antes das revelações */
+const SILENCIOS: [number, number][] = [
+  [10.55, 11.05], // antes de "Argentina já grita"
+  [21.2, 21.75], // antes de "Mas não leva"
+  [25.85, 26.1], // antes de "Essa fronteira"
+  [42.1, 43.3], // "Ela de novo…" → silêncio → BOLÍVIA
+];
 const volMusica = (f: number) => {
   const t = f / T.fps;
-  const falando = PAL.some((p) => t >= p.s - 0.15 && t <= p.e + 0.25);
-  const base = falando ? 0.11 : 0.2;
-  return base * interpolate(f, [0, 10, DURACAO - 20, DURACAO], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  for (const [a, b] of SILENCIOS) if (t >= a && t < b) return 0;
+  const falando = PAL.some((p) => t >= p.s - 0.1 && t <= p.e + 0.15);
+  const base = falando ? 0.24 : 0.36;
+  return base * interpolate(f, [0, 6, DURACAO - 20, DURACAO], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 };
 
 export const Video: React.FC = () => {
