@@ -1,0 +1,158 @@
+[
+ {
+  "id": "hook",
+  "fala": "Qual país tem a maior fronteira com o Brasil?",
+  "legenda": [
+   "QUAL *PAÍS*",
+   "TEM A *MAIOR*",
+   "*FRONTEIRA*",
+   "COM O *BRASIL?*"
+  ]
+ },
+ {
+  "id": "argentina",
+  "fala": "Não é a Argentina.",
+  "legenda": [
+   "NÃO É A",
+   "*ARGENTINA.*"
+  ]
+ },
+ {
+  "id": "colombia",
+  "fala": "Nem a Colômbia.",
+  "legenda": [
+   "NEM A",
+   "*COLÔMBIA.*"
+  ]
+ },
+ {
+  "id": "ninguem",
+  "fala": "É um vizinho que você vê no mapa todo dia, e nem percebe.",
+  "legenda": [
+   "É UM *VIZINHO*",
+   "QUE VOCÊ VÊ",
+   "NO *MAPA*",
+   "TODO DIA,",
+   "E NEM *PERCEBE.*"
+  ]
+ },
+ {
+  "id": "qual",
+  "fala": "E eu vou te mostrar qual.",
+  "legenda": [
+   "E EU VOU",
+   "TE MOSTRAR",
+   "*QUAL.*"
+  ]
+ },
+ {
+  "id": "grita",
+  "fala": "A Argentina grita: a maior sou eu!",
+  "legenda": [
+   "A *ARGENTINA*",
+   "GRITA:",
+   "A MAIOR *SOU EU!*"
+  ]
+ },
+ {
+  "id": "soque",
+  "fala": "Só que a dela tem só mil duzentos e sessenta e um quilômetros.",
+  "legenda": [
+   "SÓ QUE",
+   "A DELA TEM SÓ",
+   "*1.261*",
+   "*QUILÔMETROS.*"
+  ]
+ },
+ {
+  "id": "peru",
+  "fala": "O Peru chega perto: dois mil novecentos e noventa e cinco.",
+  "legenda": [
+   "O *PERU*",
+   "CHEGA *PERTO:*",
+   "*2.995.*"
+  ]
+ },
+ {
+  "id": "naoleva",
+  "fala": "Mas não leva.",
+  "legenda": [
+   "MAS NÃO *LEVA.*"
+  ]
+ },
+ {
+  "id": "cta",
+  "fala": "Chuta nos comentários qual é. E se inscreve pra ver se acertou.",
+  "legenda": [
+   "CHUTA NOS",
+   "*COMENTÁRIOS*",
+   "QUAL É.",
+   "E SE *INSCREVE*",
+   "PRA VER",
+   "SE *ACERTOU.*"
+  ]
+ },
+ {
+  "id": "pista1",
+  "fala": "Primeira pista: a fronteira passa de três mil e quatrocentos quilômetros.",
+  "legenda": [
+   "PRIMEIRA *PISTA:*",
+   "A FRONTEIRA",
+   "PASSA DE",
+   "*3.400 KM.*"
+  ]
+ },
+ {
+  "id": "pista2",
+  "fala": "Segunda pista: esse país já foi dono do Acre.",
+  "legenda": [
+   "SEGUNDA *PISTA:*",
+   "ESSE PAÍS",
+   "JÁ FOI DONO",
+   "DO *ACRE.*"
+  ]
+ },
+ {
+  "id": "acordo",
+  "fala": "Em mil novecentos e três, trocou com o Brasil por dois milhões de libras, e uma ferrovia.",
+  "legenda": [
+   "EM *1903,*",
+   "TROCOU COM",
+   "O BRASIL",
+   "POR *2 MILHÕES*",
+   "DE LIBRAS,",
+   "E UMA *FERROVIA.*"
+  ]
+ },
+ {
+  "id": "pista3",
+  "fala": "Terceira pista: ele não tem praia.",
+  "legenda": [
+   "TERCEIRA *PISTA:*",
+   "ELE NÃO",
+   "TEM *PRAIA.*"
+  ]
+ },
+ {
+  "id": "marinha",
+  "fala": "Mas tem marinha.",
+  "legenda": [
+   "MAS TEM",
+   "*MARINHA.*"
+  ]
+ },
+ {
+  "id": "denovo",
+  "fala": "Ela de novo.",
+  "legenda": [
+   "ELA *DE NOVO…*"
+  ]
+ },
+ {
+  "id": "bolivia",
+  "fala": "Bolívia.",
+  "legenda": [
+   "*BOLÍVIA.*"
+  ]
+ }
+]

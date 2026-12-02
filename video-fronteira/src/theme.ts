@@ -1,0 +1,52 @@
+import {Easing} from 'remotion';
+
+export const T = {
+  fps: 30,
+  w: 1080,
+  h: 1920,
+  cor: {
+    fundo: '#0B1530',
+    fundo2: '#14254F',
+    oceano: '#0E1D40',
+    grade: 'rgba(120,160,255,0.07)',
+    contorno: '#0A0A12',
+    amarelo: '#FFD12E',
+    ouro1: '#FFF1A8',
+    ouro2: '#F5C431',
+    ouro3: '#C98A0B',
+    prata1: '#FFFFFF',
+    prata2: '#C9D0DC',
+    prata3: '#7F8899',
+    vermelho: '#E8283C',
+    laranja: '#F27A1A',
+    brasil: '#2FBF5B',
+    brasilEsc: '#1E8C42',
+    bochecha: '#FF8FA3',
+    boca: '#C8283C',
+    lingua: '#FF6F86',
+    vizinhos: ['#C9A227', '#8A5CC8', '#C24E4E', '#3E8E7E', '#D77A2E', '#5A7FD1', '#B5527F', '#6E9E3A'],
+    misterio: '#15161C',
+  },
+  bandeira: {
+    argentina: {dir: 'h', cores: ['#74ACDF', '#FFFFFF', '#74ACDF']},
+    bolivia: {dir: 'h', cores: ['#D52B1E', '#F9E300', '#007934']},
+    peru: {dir: 'v', cores: ['#D91023', '#FFFFFF', '#D91023']},
+    colombia: {dir: 'h', cores: ['#FCD116', '#FCD116', '#003893', '#CE1126']},
+    paraguai: {dir: 'h', cores: ['#D52B1E', '#FFFFFF', '#0038A8']},
+    venezuela: {dir: 'h', cores: ['#FFCC00', '#00247D', '#CF142B']},
+  } as Record<string, {dir: 'h' | 'v'; cores: string[]}>,
+  fonte: {
+    titulo: 'Anton, Impact, sans-serif',
+    legenda: 'Montserrat, Arial Black, sans-serif',
+  },
+  ease: {
+    out: Easing.bezier(0.16, 1, 0.3, 1),
+    inOut: Easing.bezier(0.65, 0, 0.35, 1),
+    in: Easing.bezier(0.7, 0, 0.84, 0),
+  },
+  mola: {
+    pop: {damping: 11, stiffness: 180, mass: 0.7},
+    suave: {damping: 20, stiffness: 120, mass: 1},
+    seco: {damping: 26, stiffness: 260, mass: 0.6},
+  },
+};
